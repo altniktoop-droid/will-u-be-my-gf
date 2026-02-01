@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GF?</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd1dc, #ffe6eb);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.box {
+    text-align: center;
+    width: 100%;
+    max-width: 360px;
+    padding: 20px;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    color: #e6005c;
+    font-size: 1.6rem;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 14px 22px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+button:active { transform: scale(0.95); }
+
+#yes {
+    background-color: #ff4d79;
+    color: white;
+}
+
+#no {
+    background-color: #999;
+    color: white;
+    position: absolute;
+}
+
+#gif {
+    display: none;
+    margin-top: 20px;
+    animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+img {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 12px;
+}
+
+#musicToggle {
+    margin-top: 15px;
+    background: white;
+    color: #e6005c;
+    font-size: 14px;
+    padding: 8px 14px;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    animation: fall 2s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Will you be my Girlfriend? ❤️</h1>
+
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+
+    <div id="gif">
+        <h2>You had no choice 😂💖</h2>
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+    </div>
+
+    <button id="musicToggle">🎵 Play Music</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const gif = document.getElementById("gif");
+const music = document.getElementById("bgMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+music.volume = 0.3;
+
+musicToggle.onclick = () => {
+    if (music.paused) {
+        music.play();
+        musicToggle.textContent = "🔇 Stop Music";
+    } else {
+        music.pause();
+        musicToggle.textContent = "🎵 Play Music";
+    }
+};
+
+function moveNo() {
+    const pad = 20;
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - pad);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - pad);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if (navigator.vibrate) navigator.vibrate(80);
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+yesBtn.onclick = () => {
+    gif.style.display = "block";
+    launchConfetti();
+};
+
+function launchConfetti() {
+    for (let i = 0; i < 40; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * window.innerWidth + "px";
+        c.style.background = `hsl(${Math.random()*360},100%,60%)`;
+        c.style.animationDuration = (1.5 + Math.random()) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 2000);
+    }
+}
+</script>
+
+</body>
+</html>
